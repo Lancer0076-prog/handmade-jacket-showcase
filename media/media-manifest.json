@@ -1,0 +1,78 @@
+{
+  "jacketDescription": "Handmade quilted hooded puffer jacket by an independent Ukrainian designer featuring a lush botanical print of white garden roses, emerald green leaves, and cobalt-blue berry clusters on a midnight-navy textile, finished with dark metallic zippers, angled zip pockets with contrast ribbon pulls, and a breathable three-layer insulated construction.",
+  "palette": {
+    "navy": "#101c2c",
+    "emerald": "#2d6a4f",
+    "roseIvory": "#f6f4ef",
+    "studioGold": "#c9a679",
+    "berryBlue": "#2b6cb0"
+  },
+  "video": {
+    "path": "media/jacket-scroll.mp4",
+    "poster": "media/poster.webp",
+    "duration": 14.0,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "playbackMode": "chapter-play"
+  },
+  "chapters": [
+    {
+      "id": "silhouette",
+      "startProgress": 0.0,
+      "endProgress": 0.2,
+      "targetTime": 2.2,
+      "visualBeat": "Model smiling in warm fashion studio lights wearing the white-rose botanical quilted jacket"
+    },
+    {
+      "id": "botanical",
+      "startProgress": 0.2,
+      "endProgress": 0.36,
+      "targetTime": 3.8,
+      "visualBeat": "Macro close-up of the white garden rose botanical print, emerald leaves, and midnight navy fabric"
+    },
+    {
+      "id": "hardware",
+      "startProgress": 0.36,
+      "endProgress": 0.56,
+      "targetTime": 6.8,
+      "visualBeat": "Extreme close-up of metallic pocket zipper, FASHION ribbon puller, and horizontal quilted stitching"
+    },
+    {
+      "id": "bloom",
+      "startProgress": 0.56,
+      "endProgress": 0.79,
+      "targetTime": 10.5,
+      "visualBeat": "Model adjusting the quilted collar followed by a real white rose blooming from the central zipper"
+    },
+    {
+      "id": "layers",
+      "startProgress": 0.79,
+      "endProgress": 1.0,
+      "targetTime": 13.8,
+      "visualBeat": "3D microscopic multi-layer cutaway showing outer botanical weave, glowing thermal honeycomb core, and breathable inner mesh"
+    }
+  ],
+  "images": [
+    {
+      "path": "media/jacket-flatlay-upright.jpg",
+      "role": "flatlay",
+      "caption": "Студийный flatlay курточки с ботаническим принтом белых роз"
+    },
+    {
+      "path": "media/model-park.jpg",
+      "role": "editorial",
+      "caption": "Осенняя прогулка по городскому бульвару"
+    },
+    {
+      "path": "media/model-forest.jpg",
+      "role": "model",
+      "caption": "Свободный силуэт и тепло на свежем воздухе"
+    },
+    {
+      "path": "media/rose-bloom.webp",
+      "role": "detail",
+      "caption": "Авторский образ: живая белая роза и металлическая фурнитура"
+    }
+  ]
+}

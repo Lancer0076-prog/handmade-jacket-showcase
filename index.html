@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER KOVA — Авторская курточка ручной работы | Handmade in Ukraine</title>
+    <meta
+      name="description"
+      content="Лимитированная курточка ручной работы от независимого украинского дизайнера. Интерактивная презентация, ручная вышивка, натуральные материалы и индивидуальный пошив."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CDNs0Fn_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-_P-PjEeL.css">
+  </head>
+  <body>
+    <!-- Subtle Film Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Top Scroll Progress Line -->
+    <div class="top-progress-bar" id="top-progress-bar" aria-hidden="true"></div>
+
+    <!-- Floating Editorial Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#cinema" class="brand-mark" aria-label="Atelier Home">
+          <span class="brand-name">KOVA</span>
+          <span class="brand-sub" data-i18n="brandSub">KYIV · HANDMADE</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="#cinema" class="nav-link" data-i18n="navFilm">Фильм</a>
+          <a href="#craftsmanship" class="nav-link" data-i18n="navDetails">Детали</a>
+          <a href="#atelier" class="nav-link" data-i18n="navAtelier">Ателье</a>
+          <a href="#lookbook" class="nav-link" data-i18n="navLookbook">Лукбук</a>
+          <a href="#bespoke" class="nav-link nav-cta" data-i18n="navOrder">Предзаказ</a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="lang-switch" role="group" aria-label="Выбор языка">
+            <button type="button" class="lang-btn is-active" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="ua">UA</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Меню"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-drawer-nav">
+        <a href="#cinema" class="mobile-nav-link" data-i18n="navFilm">Фильм</a>
+        <a href="#craftsmanship" class="mobile-nav-link" data-i18n="navDetails">Детали</a>
+        <a href="#atelier" class="mobile-nav-link" data-i18n="navAtelier">Ателье</a>
+        <a href="#lookbook" class="mobile-nav-link" data-i18n="navLookbook">Лукбук</a>
+        <a href="#bespoke" class="mobile-nav-link" data-i18n="navOrder">Предзаказ</a>
+      </nav>
+    </div>
+
+    <main>
+      <!-- ================================================================
+           1. SIGNATURE SCROLL-DRIVEN VIDEO CINEMA (520vh)
+           ================================================================ -->
+      <section class="cinema-section" id="cinema" aria-label="Интерактивный видео-показ">
+        <div class="cinema-sticky">
+          <!-- Full-bleed Media Layer -->
+          <div class="cinema-media-wrap">
+            <canvas id="cinema-canvas" class="cinema-canvas" aria-hidden="true"></canvas>
+            <video
+              id="cinema-video"
+              class="cinema-video"
+              muted
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+            <!-- Editorial Scrim Overlays for Text Readability -->
+            <div class="cinema-scrim-top" aria-hidden="true"></div>
+            <div class="cinema-scrim-side" aria-hidden="true"></div>
+            <div class="cinema-scrim-bottom" aria-hidden="true"></div>
+          </div>
+
+          <!-- Editorial Framing Metadata -->
+          <div class="cinema-hud-top">
+            <div class="edition-pill">
+              <span class="pulse-dot"></span>
+              <span data-i18n="editionBadge">ЛИМИТИРОВАННАЯ СЕРИЯ · №01–15 · УКРАИНА</span>
+            </div>
+            <div class="cinema-mode-controls" role="group" aria-label="Режим воспроизведения">
+              <button
+                type="button"
+                class="mode-btn is-active"
+                id="btn-mode-scroll"
+                data-mode="scroll"
+                data-i18n="modeScroll"
+              >
+                Скролл-режим
+              </button>
+              <button
+                type="button"
+                class="mode-btn"
+                id="btn-mode-auto"
+                data-mode="auto"
+                data-i18n="modeAuto"
+              >
+                Автопроигрывание
+              </button>
+            </div>
+          </div>
+
+          <!-- Synchronized Narrative Chapters Container -->
+          <div class="cinema-chapters-stage" id="cinema-chapters-stage" aria-live="polite">
+            <!-- Populated dynamically from content.js + media-manifest.json -->
+          </div>
+
+          <!-- Right-side Chapter Progress Rail -->
+          <aside class="cinema-rail" id="cinema-rail" aria-label="Главы показа">
+            <div class="cinema-rail-track">
+              <div class="cinema-rail-fill" id="cinema-rail-fill"></div>
+            </div>
+            <div class="cinema-rail-markers" id="cinema-rail-markers">
+              <!-- Populated dynamically -->
+            </div>
+          </aside>
+
+          <!-- Bottom Telemetry & Scroll Cue -->
+          <div class="cinema-hud-bottom">
+            <div class="cinema-telemetry">
+              <span class="telemetry-label" id="cinema-chapter-counter">01 / 05</span>
+              <span class="telemetry-divider"></span>
+              <span class="telemetry-percent" id="cinema-percent">00%</span>
+              <span class="telemetry-status" id="cinema-load-status"></span>
+            </div>
+
+            <div class="scroll-cue" id="scroll-cue">
+              <span data-i18n="scrollCue">Листайте, чтобы управлять кадром</span>
+              <span class="scroll-cue-line"></span>
+            </div>
+
+            <a href="#bespoke" class="cinema-quick-cta" data-i18n="cinemaCta">
+              Заказать пошив →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. INTERACTIVE CRAFTSMANSHIP HOTSPOTS
+           ================================================================ -->
+      <section class="section craft-section" id="craftsmanship">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow" data-i18n="craftEyebrow">АНАТОМИЯ РУЧНОЙ РАБОТЫ</p>
+            <h2 class="section-title" data-i18n="craftTitle">
+              Каждая линия — <em>живое прикосновение</em> мастера
+            </h2>
+            <p class="section-lead" data-i18n="craftLead">
+              Нажмите на маркеры на изделии, чтобы рассмотреть конструкцию, фактуру ткани и авторские элементы отделки.
+            </p>
+          </div>
+
+          <div class="craft-grid">
+            <!-- Interactive Image + Pins Stage -->
+            <div class="craft-stage reveal" id="craft-stage">
+              <div class="craft-image-frame">
+                <img
+                  id="craft-main-image"
+                  class="craft-main-image"
+                  src=""
+                  alt="Авторская курточка ручной работы — разбор деталей"
+                />
+                <div class="craft-placeholder" id="craft-placeholder" aria-hidden="true">
+                  <span class="craft-placeholder-badge">ATELIER KOVA · ARCHIVE PLATE</span>
+                </div>
+                <div class="craft-pins-layer" id="craft-pins-layer">
+                  <!-- Populated by hotspots.js -->
+                </div>
+              </div>
+              <div class="craft-stage-caption">
+                <span data-i18n="craftHint">Выберите точку для детального просмотра</span>
+                <span class="craft-stage-index" id="craft-active-index">01 / 05</span>
+              </div>
+            </div>
+
+            <!-- Active Detail Inspector Card -->
+            <div class="craft-inspector reveal">
+              <div class="craft-detail-card" id="craft-detail-card">
+                <div class="craft-zoom-preview" id="craft-zoom-preview" aria-hidden="true">
+                  <div class="craft-zoom-lens" id="craft-zoom-lens"></div>
+                  <span class="craft-zoom-tag" id="craft-zoom-tag">2.4× MACRO</span>
+                </div>
+
+                <div class="craft-detail-body">
+                  <div class="craft-detail-meta">
+                    <span class="craft-detail-num" id="craft-detail-num">01</span>
+                    <span class="craft-detail-tag" id="craft-detail-tag">ТЕХНИКА</span>
+                  </div>
+                  <h3 class="craft-detail-title" id="craft-detail-title"></h3>
+                  <p class="craft-detail-desc" id="craft-detail-desc"></p>
+                  <div class="craft-detail-spec" id="craft-detail-spec"></div>
+                </div>
+              </div>
+
+              <!-- Quick Hotspot Selector List -->
+              <div class="craft-selector-list" id="craft-selector-list" role="tablist">
+                <!-- Populated by hotspots.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3. ATELIER STORY (HANDMADE IN UKRAINE)
+           ================================================================ -->
+      <section class="section atelier-section" id="atelier">
+        <div class="container">
+          <div class="atelier-layout">
+            <div class="atelier-copy reveal">
+              <p class="eyebrow" data-i18n="atelierEyebrow">ИСТОРИЯ АТЕЛЬЕ · УКРАИНА</p>
+              <h2 class="section-title" data-i18n="atelierTitle">
+                Рождена в независимой мастерской — <em>вне массового тиража</em>
+              </h2>
+              <p class="atelier-text" data-i18n="atelierP1">
+                Эта курточка не сходит с конвейера. Каждый экземпляр раскраивается вручную в киевской студии, проходит три примерки на манекене и собирается одним мастером от первого стежка до финальной отпаривающей обработки.
+              </p>
+              <p class="atelier-text" data-i18n="atelierP2">
+                Внутри каждого изделия вшита пронумерованная бирка с датой создания и подписью дизайнера. Мы работаем малыми дропами — всего 15 курточек в серии, сохраняя характер современного украинского крафта.
+              </p>
+
+              <div class="atelier-metrics">
+                <div class="metric-card">
+                  <span class="metric-value">38<small>ч</small></span>
+                  <span class="metric-label" data-i18n="metricHours">ручной работы на одно изделие</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value">15</span>
+                  <span class="metric-label" data-i18n="metricEdition">пронумерованных экземпляров</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-value">100<small>%</small></span>
+                  <span class="metric-label" data-i18n="metricOrigin">авторский крой в Украине</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="atelier-visual-column reveal">
+              <div class="atelier-editorial-card">
+                <div class="atelier-photo-wrap">
+                  <img
+                    id="atelier-story-image"
+                    class="atelier-photo"
+                    src=""
+                    alt="Дизайнерская курточка в студии"
+                  />
+                  <div class="atelier-photo-fallback" aria-hidden="true">
+                    <span>KYIV STUDIO · HANDCRAFTED</span>
+                  </div>
+                </div>
+                <div class="atelier-steps">
+                  <div class="atelier-step">
+                    <span class="step-num">I</span>
+                    <div>
+                      <h4 data-i18n="step1Title">Подбор фактуры и кроя</h4>
+                      <p data-i18n="step1Desc">Ручная проверка полотна, подгонка рисунка и балансировка силуэта.</p>
+                    </div>
+                  </div>
+                  <div class="atelier-step">
+                    <span class="step-num">II</span>
+                    <div>
+                      <h4 data-i18n="step2Title">Ручная сборка и отделка</h4>
+                      <p data-i18n="step2Desc">Декоративные швы, потайная фурнитура и мягкая посадка плеча.</p>
+                    </div>
+                  </div>
+                  <div class="atelier-step">
+                    <span class="step-num">III</span>
+                    <div>
+                      <h4 data-i18n="step3Title">Персональная маркировка</h4>
+                      <p data-i18n="step3Desc">Внутренняя бирка с серийным номером и инициалами владельца.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           4. INTERACTIVE LOOKBOOK GALLERY
+           ================================================================ -->
+      <section class="section lookbook-section" id="lookbook">
+        <div class="container">
+          <div class="section-header section-header-row reveal">
+            <div>
+              <p class="eyebrow" data-i18n="lookbookEyebrow">ЛУКБУК КОЛЛЕКЦИИ</p>
+              <h2 class="section-title" data-i18n="lookbookTitle">
+                Силуэт в <em>свете и движении</em>
+              </h2>
+            </div>
+            <p class="section-note" data-i18n="lookbookNote">
+              Наведите курсор для объёмного эффекта или нажмите на кадр для полноэкранного просмотра.
+            </p>
+          </div>
+
+          <div class="lookbook-grid" id="lookbook-grid">
+            <!-- Populated dynamically by lookbook.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5. BESPOKE CONFIGURATOR & PRE-ORDER
+           ================================================================ -->
+      <section class="section bespoke-section" id="bespoke">
+        <div class="container">
+          <div class="bespoke-shell reveal">
+            <div class="bespoke-intro">
+              <p class="eyebrow" data-i18n="bespokeEyebrow">ИНДИВИДУАЛЬНЫЙ ПОШИВ И ПРЕДЗАКАЗ</p>
+              <h2 class="section-title" data-i18n="bespokeTitle">
+                Соберите <em>свой экземпляр</em>
+              </h2>
+              <p class="bespoke-lead" data-i18n="bespokeLead">
+                Выберите стандартный размер или пошив по индивидуальным меркам. Мы уточним посадку, длину рукава и персональные детали перед раскроем.
+              </p>
+
+              <div class="bespoke-summary-card">
+                <div class="summary-row">
+                  <span data-i18n="summaryEdition">Серия</span>
+                  <strong id="summary-edition-val">Limited Drop · №07 / 15</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="summarySize">Размер / посадка</span>
+                  <strong id="summary-size-val">M · Свободная посадка</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="summaryFinish">Подкладка и акцент</span>
+                  <strong id="summary-finish-val">Шёлковая вискоза · Тёплый графит</strong>
+                </div>
+                <div class="summary-row">
+                  <span data-i18n="summaryMonogram">Персонализация</span>
+                  <strong id="summary-monogram-val">Без монограммы</strong>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row summary-highlight">
+                  <span data-i18n="summaryLeadTime">Ориентировочный срок пошива</span>
+                  <strong id="summary-leadtime-val">10–14 дней</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="bespoke-controls">
+              <!-- Step 1: Size -->
+              <div class="config-group">
+                <div class="config-label-row">
+                  <span class="config-label" data-i18n="configSizeLabel">01 · Размер и посадка</span>
+                  <span class="config-sub" id="config-size-hint">Европейская размерная сетка</span>
+                </div>
+                <div class="size-grid" id="size-grid" role="radiogroup" aria-label="Выбор размера">
+                  <!-- Populated by configurator.js -->
+                </div>
+              </div>
+
+              <!-- Step 2: Custom Accent / Lining -->
+              <div class="config-group">
+                <div class="config-label-row">
+                  <span class="config-label" data-i18n="configFinishLabel">02 · Подкладка и внутренняя отделка</span>
+                </div>
+                <div class="finish-grid" id="finish-grid" role="radiogroup" aria-label="Выбор подкладки">
+                  <!-- Populated by configurator.js -->
+                </div>
+              </div>
+
+              <!-- Step 3: Monogram -->
+              <div class="config-group">
+                <div class="config-label-row">
+                  <span class="config-label" data-i18n="configMonogramLabel">03 · Вышивка инициалов на внутренней бирке</span>
+                  <span class="config-sub" data-i18n="configOptional">опционально</span>
+                </div>
+                <div class="monogram-input-wrap">
+                  <input
+                    type="text"
+                    id="monogram-input"
+                    class="monogram-input"
+                    maxlength="6"
+                    placeholder="Напр. A.K."
+                    autocomplete="off"
+                  />
+                  <span class="monogram-badge" data-i18n="monogramFree">Включено</span>
+                </div>
+              </div>
+
+              <div class="bespoke-action-row">
+                <button type="button" class="primary-btn" id="open-inquiry-btn" data-i18n="bespokeBtn">
+                  Оформить заявку на пошив
+                </button>
+                <p class="demo-disclaimer" data-i18n="demoNote">
+                  Демо-режим презентации: заявка фиксируется локально без реальной оплаты.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">KOVA ATELIER</span>
+          <p data-i18n="footerTagline">Независимый дизайн и ручной пошив в Украине.</p>
+        </div>
+        <div class="footer-meta">
+          <span data-i18n="footerOrigin">Киев, Украина · Доставка по всему миру</span>
+          <span>© 2026 KOVA Atelier · Interactive Showcase</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal for Lookbook -->
+    <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="lightbox-dialog">
+        <button type="button" class="modal-close" id="lightbox-close" aria-label="Закрыть">×</button>
+        <img id="lightbox-img" src="" alt="" />
+        <div class="lightbox-caption">
+          <span class="lightbox-tag" id="lightbox-tag"></span>
+          <h4 id="lightbox-title"></h4>
+          <p id="lightbox-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bespoke Inquiry Modal -->
+    <div class="modal-backdrop" id="inquiry-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="inquiry-dialog">
+        <button type="button" class="modal-close" id="inquiry-close" aria-label="Закрыть">×</button>
+
+        <div id="inquiry-form-view">
+          <p class="eyebrow" data-i18n="modalEyebrow">ЗАЯВКА В АТЕЛЬЕ · DEMO</p>
+          <h3 class="modal-title" data-i18n="modalTitle">Персональный предзаказ</h3>
+          <p class="modal-summary" id="modal-config-summary"></p>
+
+          <form id="inquiry-form" class="inquiry-form" novalidate>
+            <label class="form-field">
+              <span data-i18n="fieldName">Ваше имя</span>
+              <input type="text" name="name" id="inquiry-name" required placeholder="Анна" />
+            </label>
+            <label class="form-field">
+              <span data-i18n="fieldContact">Telegram / Instagram или Email</span>
+              <input
+                type="text"
+                name="contact"
+                id="inquiry-contact"
+                required
+                placeholder="@username или email@example.com"
+              />
+            </label>
+            <label class="form-field">
+              <span data-i18n="fieldNotes">Пожелания по посадке или меркам</span>
+              <textarea
+                name="notes"
+                id="inquiry-notes"
+                rows="3"
+                placeholder="Рост, желаемая длина рукава, комментарии для мастера..."
+              ></textarea>
+            </label>
+            <p class="form-error" id="inquiry-error" role="alert"></p>
+            <button type="submit" class="primary-btn full-width" data-i18n="modalSubmit">
+              Отправить заявку мастеру
+            </button>
+          </form>
+        </div>
+
+        <div id="inquiry-success-view" class="inquiry-success" hidden>
+          <div class="success-icon">✓</div>
+          <p class="eyebrow" data-i18n="successEyebrow">ЗАЯВКА ПРИНЯТА (ДЕМО)</p>
+          <h3 class="modal-title" data-i18n="successTitle">Спасибо, мы сохранили ваш запрос</h3>
+          <p class="success-text" id="success-summary-text"></p>
+          <button type="button" class="secondary-btn" id="inquiry-done-btn" data-i18n="successClose">
+            Вернуться к презентации
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
